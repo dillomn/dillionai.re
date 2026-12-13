@@ -1,8 +1,6 @@
 /* TEAM */
   Human: Dillon
   Site: https://dillionai.re
-  GitHub: https://github.com/dillomn
-  Lab: https://aperturelabs.au
 
 /* THANKS */
   The cat.
