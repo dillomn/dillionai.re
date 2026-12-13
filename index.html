@@ -22,17 +22,11 @@
   main { max-width: 22rem; width: 100%; }
   h1 { font-weight: 500; font-size: 1.75rem; letter-spacing: -0.01em; }
   p { opacity: .6; margin-top: .25rem; }
-  a { color: ghostwhite; text-decoration: none; opacity: .8; border-bottom: 1px solid rgba(248,248,255,.25); transition: opacity .15s, border-color .15s; }
-  a:hover, a:focus-visible { opacity: 1; border-color: ghostwhite; outline: none; }
+  a { color: ghostwhite; text-decoration: none; opacity: .8; transition: opacity .15s; }
+  a:hover, a:focus-visible { opacity: 1; outline: none; }
 
   nav { margin-top: 2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
 
-  .lab { display: inline-flex; align-items: center; gap: .45rem; }
-  .dot { width: .45rem; height: .45rem; border-radius: 50%; background: rgba(248,248,255,.25); transition: background .3s; }
-  .dot.up { background: #4ade80; box-shadow: 0 0 0 0 rgba(74,222,128,.6); animation: pulse 2.4s ease-out infinite; }
-  .dot.down { background: #f87171; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.5); } 70%, 100% { box-shadow: 0 0 0 .4rem rgba(74,222,128,0); } }
-  @media (prefers-reduced-motion: reduce) { .dot.up { animation: none; } }
 
   section { margin-top: 2.5rem; }
   h2 { font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; opacity: .4; margin-bottom: .75rem; }
@@ -50,10 +44,7 @@
 
   <nav>
     <a href="https://github.com/dillomn">github</a>
-    <span class="lab">
-      <a href="https://aperturelabs.au">aperturelabs</a>
-      <i class="dot" id="lab-dot" title="checking…" aria-hidden="true"></i>
-    </span>
+    <a href="https://aperturelabs.au">aperturelabs</a>
   </nav>
 
   <section>
@@ -67,17 +58,5 @@
 
   <footer>self made dillionaire.</footer>
 </main>
-<script>
-  // Reachability check: resolves if aperturelabs.au answers at all, rejects on network error/timeout.
-  (async () => {
-    const dot = document.getElementById('lab-dot');
-    try {
-      await fetch('https://aperturelabs.au/', { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(5000) });
-      dot.className = 'dot up'; dot.title = 'lab is up';
-    } catch {
-      dot.className = 'dot down'; dot.title = 'lab is down';
-    }
-  })();
-</script>
 </body>
 </html>
