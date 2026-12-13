@@ -30,8 +30,7 @@
   .tagline { opacity: .55; margin-top: .25rem; }
 
   .meta { margin-top: 1.25rem; display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
-  .stack { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .stack span { font-size: .75rem; opacity: .45; border: 1px solid rgba(248,248,255,.18); border-radius: 999px; padding: .1rem .55rem; }
+  .stack { font-size: .8rem; opacity: .4; }
   .gh { font-size: .875rem; border-bottom: 1px solid rgba(248,248,255,.3); }
 
   .summary { margin-top: 2rem; opacity: .85; }
@@ -103,9 +102,7 @@ function el(tag, attrs = {}, ...kids) {
   const meta = el('div', { class: 'meta' });
   if (data.github) meta.append(el('a', { class: 'gh', href: data.github }, 'view on github'));
   if (data.stack && data.stack.length) {
-    const stack = el('div', { class: 'stack' });
-    data.stack.forEach(s => stack.append(el('span', {}, s)));
-    meta.append(stack);
+    meta.append(el('span', { class: 'stack' }, data.stack.join(', ')));
   }
   header.append(meta);
   content.append(header);
