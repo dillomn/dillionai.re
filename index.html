@@ -19,7 +19,7 @@
     place-items: center;
     padding: 2rem;
   }
-  main { max-width: 28rem; width: 100%; }
+  main { max-width: 28rem; width: 100%; min-width: 0; }
   h1 { font-weight: 500; font-size: 1.75rem; letter-spacing: -0.01em; }
   p { opacity: .6; margin-top: .25rem; }
   a { color: ghostwhite; text-decoration: none; opacity: .8; transition: opacity .15s; }
@@ -30,10 +30,9 @@
   section { margin-top: 2.5rem; }
   h2 { font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; opacity: .4; margin-bottom: .75rem; }
   ul { list-style: none; display: grid; gap: .6rem; }
-  li { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; white-space: nowrap; }
+  li { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; white-space: nowrap; min-width: 0; }
   li > :first-child { flex-shrink: 0; }
   li span { opacity: .45; font-size: .875rem; text-align: right; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  li .wip { opacity: .35; font-size: 1rem; text-align: left; }
 
   footer { margin-top: 3rem; font-size: .75rem; opacity: .3; }
 </style>
@@ -48,7 +47,7 @@
     <ul>
       <li><a href="/sir-pwnsalot/">sir pwnsalot</a><span>cracks wifi handshakes from a pwnagotchi</span></li>
       <li><a href="/webhaunter/">webhaunter</a><span>network scanner with CVE reports</span></li>
-      <li><span class="wip">something new</span><span>still cooking</span></li>
+      <li><a href="/flowline/">flowline</a><span>a phone system you build like a flowchart</span></li>
     </ul>
   </section>
 
