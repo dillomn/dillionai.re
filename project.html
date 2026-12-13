@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dillon</title>
+<meta name="description" content="A project by Dillon, dillionai.re">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><text x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23f8f8ff' text-anchor='middle'>d</text></svg>">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #000;
+    color: ghostwhite;
+    font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: grid;
+    justify-items: center;
+    padding: 2rem;
+    min-height: 100vh;
+  }
+  main { max-width: 44rem; width: 100%; }
+  a { color: ghostwhite; text-decoration: none; opacity: .8; transition: opacity .15s; }
+  a:hover, a:focus-visible { opacity: 1; outline: none; }
+
+  .back { font-size: .875rem; opacity: .5; }
+  .back:hover { opacity: .9; }
+
+  header { margin-top: 2.5rem; }
+  h1 { font-weight: 500; font-size: 2rem; letter-spacing: -0.01em; }
+  .tagline { opacity: .55; margin-top: .25rem; }
+
+  .meta { margin-top: 1.25rem; display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+  .stack { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .stack span { font-size: .75rem; opacity: .45; border: 1px solid rgba(248,248,255,.18); border-radius: 999px; padding: .1rem .55rem; }
+  .gh { font-size: .875rem; border-bottom: 1px solid rgba(248,248,255,.3); }
+
+  .summary { margin-top: 2rem; opacity: .85; }
+
+  h2 { font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; opacity: .4; margin: 2.5rem 0 .9rem; }
+  ul { list-style: none; display: grid; gap: .55rem; }
+  li { opacity: .8; padding-left: 1.1rem; position: relative; }
+  li::before { content: "—"; position: absolute; left: 0; opacity: .4; }
+
+  .shots { display: grid; gap: 1rem; margin-top: .25rem; }
+  .shots img { width: 100%; border: 1px solid rgba(248,248,255,.12); border-radius: 8px; display: block; cursor: zoom-in; background: #0a0a0a; }
+  .shots:empty { display: none; }
+  .shots-wrap.empty { display: none; }
+
+  .note { margin-top: 2.5rem; font-size: .8rem; opacity: .4; }
+  footer { margin-top: 3rem; font-size: .75rem; opacity: .3; }
+
+  /* lightbox */
+  dialog { border: none; background: rgba(0,0,0,.92); max-width: 100vw; max-height: 100vh; width: 100%; height: 100%; padding: 2rem; }
+  dialog::backdrop { background: rgba(0,0,0,.8); }
+  dialog img { max-width: 100%; max-height: 100%; margin: auto; display: block; border-radius: 8px; }
+  dialog { display: grid; place-items: center; }
+  dialog[open] { cursor: zoom-out; }
+
+  .missing { margin-top: 3rem; opacity: .6; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">&larr; dillon</a>
+  <div id="content"></div>
+  <footer>self made dillionaire.</footer>
+</main>
+
+<dialog id="lightbox"><img alt=""></dialog>
+
+<script>
+const slug = new URLSearchParams(location.search).get('p');
+const content = document.getElementById('content');
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v;
+    else if (k === 'href') n.href = v;
+    else n.setAttribute(k, v);
+  }
+  for (const kid of kids) n.append(kid);
+  return n;
+}
+
+(async () => {
+  let data;
+  try {
+    const all = await (await fetch('projects.json', { cache: 'no-store' })).json();
+    data = all[slug];
+  } catch {}
+
+  if (!data) {
+    content.append(el('p', { class: 'missing' }, 'That project does not exist yet.'));
+    return;
+  }
+
+  document.title = data.name + ' — Dillon';
+
+  const header = el('header');
+  header.append(el('h1', {}, data.name));
+  if (data.tagline) header.append(el('p', { class: 'tagline' }, data.tagline));
+
+  const meta = el('div', { class: 'meta' });
+  if (data.github) meta.append(el('a', { class: 'gh', href: data.github }, 'view on github'));
+  if (data.stack && data.stack.length) {
+    const stack = el('div', { class: 'stack' });
+    data.stack.forEach(s => stack.append(el('span', {}, s)));
+    meta.append(stack);
+  }
+  header.append(meta);
+  content.append(header);
+
+  if (data.summary) content.append(el('p', { class: 'summary' }, data.summary));
+
+  if (data.highlights && data.highlights.length) {
+    content.append(el('h2', {}, 'What it does'));
+    const ul = el('ul');
+    data.highlights.forEach(h => ul.append(el('li', {}, h)));
+    content.append(ul);
+  }
+
+  // Screenshots: probe shots/<slug>/01.png .. and show the ones that exist, in order.
+  const shotsWrap = el('div', { class: 'shots-wrap empty' });
+  const h2 = el('h2', {}, 'Screenshots');
+  const shots = el('div', { class: 'shots' });
+  shotsWrap.append(h2, shots);
+  content.append(shotsWrap);
+
+  const lightbox = document.getElementById('lightbox');
+  const lightImg = lightbox.querySelector('img');
+  lightbox.addEventListener('click', () => lightbox.close());
+
+  const MAX = 16;
+  const slots = [];
+  for (let i = 1; i <= MAX; i++) {
+    const src = `shots/${slug}/${String(i).padStart(2, '0')}.png`;
+    const img = new Image();
+    const slot = { img, loaded: false };
+    slots.push(slot);
+    img.alt = `${data.name} screenshot ${i}`;
+    img.src = src;
+    img.onload = () => {
+      slot.loaded = true;
+      shotsWrap.classList.remove('empty');
+      // insert in correct positional order
+      const before = slots.slice(0, i - 1).reverse().find(s => s.loaded && s.img.isConnected);
+      if (before) before.img.after(img);
+      else shots.prepend(img);
+      img.onclick = () => { lightImg.src = src; lightbox.showModal(); };
+    };
+  }
+
+  if (data.note) content.append(el('p', { class: 'note' }, data.note));
+})();
+</script>
+</body>
+</html>
