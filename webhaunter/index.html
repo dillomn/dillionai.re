@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>webhaunter</title>
+<meta name="description" content="webhaunter, network scanner with CVE reports">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><text x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23f8f8ff' text-anchor='middle'>d</text></svg>">
+<link rel="stylesheet" href="/project.css">
+</head>
+<body>
+<main>
+  <a class="back" href="/">&larr; dillon</a>
+
+  <h1>webhaunter</h1>
+  <p class="tagline">network scanner with CVE reports</p>
+  <div class="meta">
+    <a href="https://github.com/dillomn/WebHaunter">view on github</a>
+    <span class="stack">fastapi, nmap, sqlite, weasyprint</span>
+  </div>
+
+  <p class="summary">An nmap front end for scanning a lot of hosts at once. Paste in a list of IPs or CIDR blocks, label each one, and WebHaunter runs the scan, checks every open port against the NVD database for known CVEs, and builds a PDF report. Scans can run once or on a schedule, progress shows live on the dashboard, and each account only sees its own scans.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Checks every open port against the NVD database for known CVEs</li>
+    <li>Scans single IPs, ranges or whole CIDR blocks, with named targets</li>
+    <li>Scheduled scans from hourly to monthly that survive restarts</li>
+    <li>Live progress while scanning, PDF export when it's done</li>
+    <li>User accounts, each only sees their own results</li>
+  </ul>
+
+  <h2>Screenshots</h2>
+  <figure><a href="/shots/webhaunter/01.png"><img src="/shots/webhaunter/01.png" width="2160" height="1350" alt="login screen"></a><figcaption>login</figcaption></figure>
+  <figure><a href="/shots/webhaunter/02.png"><img src="/shots/webhaunter/02.png" width="2160" height="1350" loading="lazy" alt="dashboard"></a><figcaption>dashboard</figcaption></figure>
+  <figure><a href="/shots/webhaunter/03.png"><img src="/shots/webhaunter/03.png" width="2160" height="1490" loading="lazy" alt="new scan form"></a><figcaption>new scan</figcaption></figure>
+  <figure><a href="/shots/webhaunter/04.png"><img src="/shots/webhaunter/04.png" width="2160" height="1721" loading="lazy" alt="schedule and custom ports"></a><figcaption>schedule and custom ports</figcaption></figure>
+  <figure><a href="/shots/webhaunter/05.png"><img src="/shots/webhaunter/05.png" width="2160" height="1350" loading="lazy" alt="live scan progress"></a><figcaption>live progress</figcaption></figure>
+  <figure><a href="/shots/webhaunter/06.png"><img src="/shots/webhaunter/06.png" width="2160" height="1350" loading="lazy" alt="results showing Apache CVEs"></a><figcaption>results, Apache CVEs</figcaption></figure>
+  <figure><a href="/shots/webhaunter/07.png"><img src="/shots/webhaunter/07.png" width="2160" height="1350" loading="lazy" alt="OpenSSH findings"></a><figcaption>OpenSSH findings</figcaption></figure>
+  <figure><a href="/shots/webhaunter/08.png"><img src="/shots/webhaunter/08.png" width="2160" height="1350" loading="lazy" alt="schedules tab"></a><figcaption>schedules</figcaption></figure>
+  <figure><a href="/shots/webhaunter/09.png"><img src="/shots/webhaunter/09.png" width="2160" height="1350" loading="lazy" alt="PDF report pages"></a><figcaption>PDF report</figcaption></figure>
+
+  <p class="note">Authorized use only. Only scan systems you own or have permission to test.</p>
+  <footer>self made dillionaire.</footer>
+</main>
+</body>
+</html>
