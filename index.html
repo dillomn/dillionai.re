@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dillon</title>
 <meta name="description" content="Dillon — dillionai.re">
+<link rel="author" href="/humans.txt">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><text x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23f8f8ff' text-anchor='middle'>d</text></svg>">
 <style>
   :root { color-scheme: dark; }
-  * { box-sizing: border-box; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
     background: #000;
@@ -21,19 +22,62 @@
   main { max-width: 22rem; width: 100%; }
   h1 { font-weight: 500; font-size: 1.75rem; letter-spacing: -0.01em; }
   p { opacity: .6; margin-top: .25rem; }
-  nav { margin-top: 2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
   a { color: ghostwhite; text-decoration: none; opacity: .8; border-bottom: 1px solid rgba(248,248,255,.25); transition: opacity .15s, border-color .15s; }
   a:hover, a:focus-visible { opacity: 1; border-color: ghostwhite; outline: none; }
+
+  nav { margin-top: 2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+
+  .lab { display: inline-flex; align-items: center; gap: .45rem; }
+  .dot { width: .45rem; height: .45rem; border-radius: 50%; background: rgba(248,248,255,.25); transition: background .3s; }
+  .dot.up { background: #4ade80; box-shadow: 0 0 0 0 rgba(74,222,128,.6); animation: pulse 2.4s ease-out infinite; }
+  .dot.down { background: #f87171; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.5); } 70%, 100% { box-shadow: 0 0 0 .4rem rgba(74,222,128,0); } }
+  @media (prefers-reduced-motion: reduce) { .dot.up { animation: none; } }
+
+  section { margin-top: 2.5rem; }
+  h2 { font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; opacity: .4; margin-bottom: .75rem; }
+  ul { list-style: none; display: grid; gap: .6rem; }
+  li { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  li span { opacity: .45; font-size: .875rem; text-align: right; }
+
+  footer { margin-top: 3rem; font-size: .75rem; opacity: .3; }
 </style>
 </head>
 <body>
 <main>
   <h1>Dillon</h1>
   <p>I make computers do things.</p>
+
   <nav>
     <a href="https://github.com/dillomn">github</a>
-    <a href="https://aperturelabs.au">aperturelabs</a>
+    <span class="lab">
+      <a href="https://aperturelabs.au">aperturelabs</a>
+      <i class="dot" id="lab-dot" title="checking…" aria-hidden="true"></i>
+    </span>
   </nav>
+
+  <section>
+    <h2>Projects</h2>
+    <ul>
+      <li><a href="#">project one</a><span>a short line about it</span></li>
+      <li><a href="#">project two</a><span>what it does, briefly</span></li>
+      <li><a href="#">project three</a><span>one more placeholder</span></li>
+    </ul>
+  </section>
+
+  <footer>a dillionaire in open tabs.</footer>
 </main>
+<script>
+  // Reachability check: resolves if aperturelabs.au answers at all, rejects on network error/timeout.
+  (async () => {
+    const dot = document.getElementById('lab-dot');
+    try {
+      await fetch('https://aperturelabs.au/', { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(5000) });
+      dot.className = 'dot up'; dot.title = 'lab is up';
+    } catch {
+      dot.className = 'dot down'; dot.title = 'lab is down';
+    }
+  })();
+</script>
 </body>
 </html>

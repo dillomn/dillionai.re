@@ -1,0 +1,15 @@
+/* TEAM */
+  Human: Dillon
+  Site: https://dillionai.re
+  GitHub: https://github.com/dillomn
+  Lab: https://aperturelabs.au
+
+/* THANKS */
+  The cat.
+
+/* SITE */
+  Last update: 2026/12/13
+  Standards: HTML, CSS
+  Components: none
+  Software: a text editor, git
+  Hosting: GitHub Pages

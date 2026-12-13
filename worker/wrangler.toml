@@ -1,0 +1,7 @@
+name = "dillionaire-curl-cat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "dillionai.re/", zone_name = "dillionai.re" }
+]
