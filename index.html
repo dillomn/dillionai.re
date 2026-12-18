@@ -10,7 +10,7 @@
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
+  html, body { min-height: 100vh; min-height: 100dvh; }
   body {
     background: #000;
     color: ghostwhite;
@@ -19,7 +19,7 @@
     place-items: center;
     padding: 2rem;
   }
-  main { max-width: 28rem; width: 100%; min-width: 0; text-align: center; }
+  main { max-width: 100%; min-width: 0; text-align: left; }
   h1 { font-weight: 500; font-size: 1.75rem; letter-spacing: -0.01em; }
   p { opacity: .6; margin-top: .25rem; }
   a { color: ghostwhite; text-decoration: none; opacity: .8; transition: opacity .15s; }
