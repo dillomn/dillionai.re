@@ -1,20 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-style="cherry">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For Reyna</title>
 <meta name="description" content="A little something for Reyna.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#cfe6f7">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='20' fill='%23d9304c'/><path d='M9 27 7 14l7 5 6-9 6 9 7-5-2 13z' fill='%23fff'/></svg>">
+<meta name="theme-color" content="#fffaf5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='20' fill='%23ffc4d1'/><g transform='translate(6 7) scale(.7)'><path d='M11 19Q13 8 25 3Q24 11 29 17' fill='none' stroke='%236fa860' stroke-width='2.2' stroke-linecap='round'/><path d='M25 3Q32-2 39 5Q31 10 25 3z' fill='%236fa860'/><path d='M11 18.5C15 15 20 19 19.5 25S15 33.5 11 33.5 3 31 2.5 25 7 15 11 18.5zM29 16.5C33 13 38 17 37.5 23S33 31.5 29 31.5 21 29 20.5 23 25 13 29 16.5z' fill='%23d83a56'/><path d='M6 25Q6 22 8.5 21.5M24 23Q24 20 26.5 19.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/></g></svg>">
 <style>
   @font-face { font-family: "Cherry Bomb One"; src: url(fonts/cherry-bomb-one.woff2) format("woff2"); font-display: swap; }
   @font-face { font-family: "Mali"; src: url(fonts/mali-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 
+  @font-face { font-family: "Grand Hotel"; src: url(fonts/grand-hotel.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Mochiy Pop One"; src: url(fonts/mochiy-pop-one.woff2) format("woff2"); font-display: swap; }
+
   :root {
     color-scheme: light;
-    --sky: 146 198 234;
+    --display: "Cherry Bomb One", cursive;
+    --bg:
+      repeating-linear-gradient(90deg, rgb(146 198 234 / .38) 0 32px, transparent 32px 64px),
+      repeating-linear-gradient(0deg, rgb(146 198 234 / .38) 0 32px, transparent 32px 64px),
+      #f6fbff;
+    --name: #fff; --name-shadow: 0 3px 0 var(--cherry);
+    --stamp: #92c6ea; --wax-in: #c22541; --wax-mark: #ffd3dd;
+    --card: #ffe28a; --card-low: #ff9fb8; --card-hearts: #fff;
+    --foil: #ff9fb8; --foil-dot: #ffb6c9; --line: #f8d3dc;
+    --bit1: #d9304c; --bit2: #ff9fb8; --bit3: #ffd24d; --bit4: #5fa9da;
+    --veil: rgb(86 32 47 / .45);
     --pink: #ff9fb8;
     --pink-side: #fb8fab;
     --pink-low: #ffabc1;
@@ -29,6 +42,64 @@
     --spring: cubic-bezier(.3, 1.4, .5, 1);
     --ease: cubic-bezier(.4, 0, .2, 1);
   }
+  /* ---------- styles: the default is picnic, the rest are light pink ---------- */
+  [data-style="ballet"] {
+    --display: "Grand Hotel", cursive;
+    --bg: repeating-linear-gradient(90deg, #fff7f9 0 44px, #ffecf1 44px 88px);
+    --pink: #ffcfda; --pink-side: #ffc3d1; --pink-low: #ffd9e2; --pink-in: #f3a9bb;
+    --cherry: #c95474; --cherry-dark: #a03d5a; --butter: #ffe3ea; --ink: #6b3345;
+    --name: #c95474; --name-shadow: none;
+    --stamp: #f3a9bb; --wax-in: #dd7f98; --wax-mark: #fff; --knot: #dd7f98;
+    --card: #fff7f9; --card-low: #ffcfda; --card-hearts: #ffcfda;
+    --foil: #f9b9c8; --foil-dot: #ffd3dd; --line: #fde3e9;
+    --bit1: #f3a9bb; --bit2: #ffcfda; --bit3: #fff; --bit4: #dd7f98;
+    --veil: rgb(160 80 105 / .5);
+  }
+  [data-style="cherry"] {
+    --bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cdefs%3E%3Cg id='b'%3E%3Cpath d='M11 19Q13 8 25 3Q24 11 29 17' fill='none' stroke='%23a9cf9a' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M25 3Q32-2 39 5Q31 10 25 3z' fill='%23a9cf9a'/%3E%3Cpath d='M11 18.5C15 15 20 19 19.5 25S15 33.5 11 33.5 3 31 2.5 25 7 15 11 18.5zM29 16.5C33 13 38 17 37.5 23S33 31.5 29 31.5 21 29 20.5 23 25 13 29 16.5z' fill='%23f58ba3'/%3E%3Cpath d='M6 25Q6 22 8.5 21.5M24 23Q24 20 26.5 19.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' transform='translate(8 10) rotate(-12 20 18)'/%3E%3Cuse href='%23b' transform='translate(68 70) rotate(14 20 18)'/%3E%3C/svg%3E"), #fffaf5;
+    --pink: #ffc4d1; --pink-side: #ffb5c5; --pink-low: #ffd0da; --pink-in: #f08fa6;
+    --cherry: #d83a56; --cherry-dark: #a62640; --butter: #dff0d3;
+    --stamp: #a9cf9a; --wax-in: #c52c48; --wax-mark: #ffd6de; --leaf: #6fa860; --knot: #c52c48;
+    --card: #ffdbe3; --card-low: #fffaf5; --card-hearts: #fffaf5;
+    --foil: #a9cf9a; --foil-dot: #c2dfb6;
+    --bit1: #d83a56; --bit2: #ffb5c5; --bit3: #a9cf9a; --bit4: #6fa860;
+  }
+  [data-style="starry"] {
+    --display: "Mochiy Pop One", sans-serif;
+    --bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23ffd9e3'%3E%3Cpath d='M40 30q2 10 12 12-10 2-12 12-2-10-12-12 10-2 12-12zM196 150q2 8 10 10-8 2-10 10-2-8-10-10 8-2 10-10z'/%3E%3Ccircle cx='120' cy='70' r='2'/%3E%3Ccircle cx='220' cy='40' r='1.5'/%3E%3Ccircle cx='80' cy='140' r='1.5'/%3E%3Ccircle cx='150' cy='200' r='2'/%3E%3Ccircle cx='30' cy='220' r='2'/%3E%3Ccircle cx='100' cy='240' r='1.200'/%3E%3Ccircle cx='240' cy='110' r='1.200'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(#3a2350, #7d4a78) fixed;
+    --pink: #ffcbd8; --pink-side: #f9b9ca; --pink-low: #ffd7e1; --pink-in: #d98aa6;
+    --cherry: #a8497a; --cherry-dark: #7c3059; --butter: #ffe7ad; --ink: #4a2a55;
+    --name: #7a3f78; --name-shadow: none;
+    --stamp: #5a3a72; --wax-in: #943c6a; --wax-mark: #ffe7ad; --knot: none;
+    --card: #5a3a72; --card-title: #ffe7ad; --card-low: #ffcbd8; --card-hearts: #ffcbd8;
+    --foil: #ffe1a0; --foil-dot: #ffedc4; --line: #ecdcf0;
+    --bit1: #ffe7ad; --bit2: #ffcbd8; --bit3: #fff; --bit4: #e59ab8;
+    --veil: rgb(35 18 50 / .6);
+  }
+  [data-style="starry"] .card-back { color: #ffe9ef; }
+  [data-style="starry"] .card-back b { color: #ffe7ad; }
+  [data-style="starry"] .scratch { color: var(--ink); }
+  html[data-style="ballet"] .address b { font-size: calc(var(--w) * .21); margin-bottom: .22em; }
+  html[data-style="ballet"] .card-back b { font-size: 2.2em; }
+  html[data-style="starry"] .address b { font-size: calc(var(--w) * .14); }
+  html[data-style="ballet"] .paper h1 { font-size: 2.8rem; }
+  html[data-style="starry"] .paper h1 { font-size: 1.7rem; }
+  html[data-style="starry"] .paper .sign b { font-size: 1.3rem; }
+  html[data-style="ballet"] .mini-letter { font-size: calc(var(--w) * .085); }
+  html[data-style="starry"] .mini-letter { font-size: calc(var(--w) * .055); }
+  html:not([data-style="picnic"]) { --gems: 0; }
+  [data-style="cherry"] :is(.hint, .again, .picker) { background: #ffd9e2; }
+  [data-style="cherry"] .again:hover { background: #ffc4d1; }
+  /* envelope trims */
+  .front::before { content: ""; position: absolute; pointer-events: none; }
+  [data-style="ballet"] .front::before { inset: 3.5%; border: 4px dotted #fff; border-radius: 8px; }
+  [data-style="starry"] .front::before { inset: 3.5%; border: 2px solid #fff3cf; border-radius: 8px; }
+  [data-style="cherry"] .front::before { inset: 0; border-radius: 10px; padding: 9px; background: repeating-linear-gradient(-45deg, #d83a56 0 12px, #fffaf5 12px 24px, #a9cf9a 24px 36px, #fffaf5 36px 48px); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+
+  .picker { position: fixed; left: 50%; bottom: 1rem; translate: -50% 0; display: flex; gap: .25rem; padding: .3rem; background: var(--paper); border-radius: 99px; }
+  .picker button { padding: .3rem .8rem; border-radius: 99px; }
+  .picker [aria-pressed="true"] { background: var(--cherry); color: #fff; }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
   body {
@@ -36,11 +107,7 @@
     overflow: hidden;
     color: var(--ink);
     font: 500 1rem/1.6 "Mali", "Comic Sans MS", cursive;
-    /* gingham tablecloth */
-    background:
-      repeating-linear-gradient(90deg, rgb(var(--sky) / .38) 0 32px, transparent 32px 64px),
-      repeating-linear-gradient(0deg, rgb(var(--sky) / .38) 0 32px, transparent 32px 64px),
-      #f6fbff;
+    background: var(--bg);
     display: grid; place-items: center;
   }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -63,7 +130,7 @@
   .wiggle .front { animation: wiggle 3.6s ease-in-out 1.2s infinite; }
   @keyframes wiggle { 0%, 84%, 100% { transform: rotate(0); } 88% { transform: rotate(-2.5deg); } 92% { transform: rotate(2.5deg); } 96% { transform: rotate(-1.5deg); } }
   .address { position: absolute; left: 12%; bottom: 14%; line-height: 1.35; font-size: calc(var(--w) * .038); }
-  .address b { display: block; font: 400 calc(var(--w) * .17)/1 "Cherry Bomb One", cursive; color: #fff; text-shadow: 0 3px 0 var(--cherry); margin-bottom: .12em; }
+  .address b { display: block; font: 400 calc(var(--w) * .17)/1 var(--display); color: var(--name); text-shadow: var(--name-shadow); margin-bottom: .12em; }
   .stamp { position: absolute; top: 9%; right: 6%; width: 17%; transform: rotate(4deg); }
 
   .back { transform: rotateY(180deg); }
@@ -92,7 +159,7 @@
   .mini { position: absolute; z-index: 2; transition: transform .7s var(--ease); visibility: hidden; }
   .open .mini { visibility: visible; }
   .mini.out { opacity: 0; }
-  .mini-letter { left: 9%; width: 82%; top: 8%; height: 84%; background: var(--paper); border-radius: 5px; box-shadow: 0 2px 8px rgb(86 32 47 / .2); font: 400 calc(var(--w) * .07)/1 "Cherry Bomb One", cursive; color: var(--cherry); display: flex; justify-content: center; padding-top: 5%; }
+  .mini-letter { left: 9%; width: 82%; top: 8%; height: 84%; background: var(--paper); border-radius: 5px; box-shadow: 0 2px 8px rgb(86 32 47 / .2); font: 400 calc(var(--w) * .07)/1 var(--display); color: var(--cherry); display: flex; justify-content: center; padding-top: 5%; }
   .mini-card { left: 19%; width: 62%; top: 20%; aspect-ratio: 1.586; z-index: 3; }
   .open .mini-letter { transform: translateY(-66%) rotate(-2deg); transition-delay: .95s; }
   .open .mini-card { transform: translateY(-50%) rotate(4deg); transition-delay: 1.15s; }
@@ -102,20 +169,20 @@
 
   .hint { min-height: 1.6em; text-align: center; font-size: 1.1rem; background: var(--paper); padding: .3rem 1.1rem; border-radius: 99px; transition: transform .8s var(--ease); }
   .open .hint { transform: translateY(calc(var(--h) * .26)); }
-  body:has(dialog[open]) :is(.hint, .again) { visibility: hidden; }
+  body:has(dialog[open]) :is(.hint, .again, .picker) { visibility: hidden; }
   .again { position: fixed; right: 1rem; top: 1rem; background: var(--paper); padding: .4rem 1rem; border-radius: 99px; }
   .again:hover { background: var(--butter); }
 
   /* ---------- gift card art ---------- */
   .art { display: block; width: 100%; height: 100%; border-radius: 5.5% / 8.7%; box-shadow: 0 6px 16px rgb(86 32 47 / .25); }
-  #art text { font-family: "Cherry Bomb One", cursive; }
+  #art text { font-family: var(--display); }
 
   /* ---------- pulled out ---------- */
   dialog { border: 0; background: none; color: inherit; margin: auto; max-width: none; max-height: none; overflow: visible; }
-  dialog::backdrop { background: rgb(86 32 47 / .45); }
+  dialog::backdrop { background: var(--veil); }
   .row { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 1.25rem; }
   .btn { background: var(--cherry); color: #fff; padding: .55rem 1.3rem; border-radius: 99px; box-shadow: 0 4px 0 var(--cherry-dark); }
-  .btn:hover { background: #e23b57; }
+  .btn:hover { filter: brightness(1.07); }
   .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--cherry-dark); }
   .btn.quiet { background: var(--paper); color: var(--ink); box-shadow: 0 4px 0 #dcbcc4; }
   dialog :focus-visible { outline-color: var(--butter); }
@@ -123,21 +190,21 @@
   .paper {
     width: min(90vw, 540px); max-height: calc(100vh - 8rem); max-height: calc(100dvh - 8rem); overflow: auto;
     border-radius: 6px; padding: 2rem clamp(1.4rem, 6vw, 3rem);
-    background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), #f8d3dc calc(2rem - 1px) 2rem) 0 0 / 100% 2rem local, var(--paper);
+    background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), var(--line) calc(2rem - 1px) 2rem) 0 0 / 100% 2rem local, var(--paper);
     line-height: 2rem; font-size: 1.06rem;
   }
-  .paper h1 { font: 400 2.2rem/4rem "Cherry Bomb One", cursive; color: var(--cherry); }
+  .paper h1 { font: 400 2.2rem/4rem var(--display); color: var(--cherry); }
   .paper p { margin-bottom: 2rem; }
   .paper .sign { margin: 0; }
-  .paper .sign b { font: 400 1.6rem/2rem "Cherry Bomb One", cursive; color: var(--cherry); }
+  .paper .sign b { font: 400 1.6rem/2rem var(--display); color: var(--cherry); }
 
   .card { width: min(88vw, 460px); aspect-ratio: 1.586; perspective: 1200px; cursor: pointer; }
   .tilt, .flip { width: 100%; height: 100%; transform-style: preserve-3d; }
   .tilt { transition: transform .2s ease-out; }
   .flip { position: relative; transition: transform .8s var(--spring); }
   .flipped .flip { transform: rotateY(180deg); }
-  .card-back { transform: rotateY(180deg); background: var(--butter); border-radius: 5.5% / 8.7%; padding: 6% 7%; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 6px 16px rgb(86 32 47 / .25); line-height: 1.4; font-size: clamp(.8rem, 3.4vw, 1rem); }
-  .card-back b { font: 400 1.7em/1.1 "Cherry Bomb One", cursive; color: var(--cherry); }
+  .card-back { transform: rotateY(180deg); background: var(--card); border-radius: 5.5% / 8.7%; padding: 6% 7%; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 6px 16px rgb(86 32 47 / .25); line-height: 1.4; font-size: clamp(.8rem, 3.4vw, 1rem); }
+  .card-back b { font: 400 1.7em/1.1 var(--display); color: var(--cherry); }
   .scratch { position: relative; height: 34%; border-radius: 10px; background: var(--paper); display: grid; place-items: center; overflow: hidden; cursor: grab; }
   .code { font-size: 1.35em; letter-spacing: .08em; }
   .scratch canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; transition: opacity .5s; }
@@ -155,15 +222,18 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="crown" viewBox="0 0 40 34"><path d="M5 28 2 9l10 7 8-13 8 13 10-7-3 19q-15 4-30 0z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="currentColor"/></symbol>
+  <symbol id="bow" viewBox="0 0 40 34"><path d="M17 16 9 32l5-1 3 3 4-14 3 14 3-3 5 1-9-16z" fill="currentColor"/><path d="M20 13C12 2 3 1 2 5s0 13 1 16 10 1 17-6zM20 13C28 2 37 1 38 5s0 13-1 16-10 1-17-6z" fill="currentColor" stroke="var(--knot)" stroke-width="1"/><rect x="15.5" y="9" width="9" height="10" rx="4" fill="currentColor" stroke="var(--knot)" stroke-width="1.5"/></symbol>
+  <symbol id="cherry" viewBox="0 0 40 34"><path d="M11 19Q13 8 25 3Q24 11 29 17" fill="none" stroke="var(--leaf)" stroke-width="2.2" stroke-linecap="round"/><path d="M25 3Q32-2 39 5Q31 10 25 3z" fill="var(--leaf)"/><path d="M11 18.5C15 15 20 19 19.5 25S15 33.5 11 33.5 3 31 2.5 25 7 15 11 18.5zM29 16.5C33 13 38 17 37.5 23S33 31.5 29 31.5 21 29 20.5 23 25 13 29 16.5z" fill="currentColor"/><path d="M6 25Q6 22 8.5 21.5M24 23Q24 20 26.5 19.5" fill="none" stroke="rgb(255 255 255 / .65)" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="star" viewBox="0 0 40 34"><path d="M20 3l4.3 9 10 1.3-7.3 6.9 1.8 9.8-8.8-4.8L11.200 30 13 20.200 5.700 13.300l10-1.3z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
   <symbol id="heart" viewBox="0 0 40 36"><path d="M20 34C-8 16 6-4 20 8 34-4 48 16 20 34z" fill="currentColor"/></symbol>
   <symbol id="art" viewBox="0 0 460 290">
-    <rect width="460" height="290" fill="#ffe28a"/>
-    <path d="M0 214q23-26 46 0t46 0 46 0 46 0 46 0 46 0 46 0 46 0 46 0 46 0v76H0z" fill="#ff9fb8"/>
-    <use href="#crown" x="170" y="34" width="120" height="102" color="#d9304c"/>
-    <circle cx="230" cy="108" r="8" fill="#ffe28a"/><circle cx="203" cy="112" r="5" fill="#ffe28a"/><circle cx="257" cy="112" r="5" fill="#ffe28a"/>
-    <text x="230" y="194" text-anchor="middle" font-size="50" fill="#d9304c">Gift Card</text>
-    <text x="230" y="263" text-anchor="middle" font-size="30" fill="#56202f">for Reyna</text>
-    <g color="#fff"><use href="#heart" x="54" y="52" width="36" height="32"/><use href="#heart" x="372" y="58" width="36" height="32"/><use href="#heart" x="100" y="112" width="22" height="20"/><use href="#heart" x="338" y="114" width="22" height="20"/></g>
+    <rect width="460" height="290" style="fill:var(--card)"/>
+    <path d="M0 214q23-26 46 0t46 0 46 0 46 0 46 0 46 0 46 0 46 0 46 0 46 0v76H0z" style="fill:var(--card-low)"/>
+    <use href="#cherry" x="170" y="34" width="120" height="102" class="motif" style="color:var(--card-title, var(--cherry))"/>
+    <g style="opacity:var(--gems, 1)"><circle cx="230" cy="108" r="8" style="fill:var(--card)"/><circle cx="203" cy="112" r="5" style="fill:var(--card)"/><circle cx="257" cy="112" r="5" style="fill:var(--card)"/></g>
+    <text x="230" y="194" text-anchor="middle" font-size="50" style="fill:var(--card-title, var(--cherry))">Gift Card</text>
+    <text x="230" y="263" text-anchor="middle" font-size="30" style="fill:var(--ink)">for Reyna</text>
+    <g style="color:var(--card-hearts)"><use href="#heart" x="54" y="52" width="36" height="32"/><use href="#heart" x="372" y="58" width="36" height="32"/><use href="#heart" x="100" y="112" width="22" height="20"/><use href="#heart" x="338" y="114" width="22" height="20"/></g>
   </symbol>
 </svg>
 
@@ -173,8 +243,8 @@
       <button class="face front" id="front" aria-label="An envelope addressed to Reyna. Turn it over.">
         <svg class="stamp" viewBox="0 0 80 96" aria-hidden="true">
           <rect x="4" y="4" width="72" height="88" fill="#fffdf8" stroke="#fffdf8" stroke-width="7" stroke-dasharray="0 9" stroke-linecap="round"/>
-          <rect x="10" y="10" width="60" height="76" fill="#92c6ea"/>
-          <use href="#crown" x="19" y="30" width="42" height="36" color="#fffdf8"/>
+          <rect x="10" y="10" width="60" height="76" style="fill:var(--stamp)"/>
+          <use class="motif" href="#cherry" x="19" y="30" width="42" height="36" color="#fffdf8"/>
         </svg>
         <span class="address"><b>Reyna</b>12 Lorem Ipsum Lane<br>Dolor Sit Amet</span>
       </button>
@@ -185,15 +255,15 @@
         <button class="mini mini-letter" id="miniLetter" aria-label="Pull out the letter">Dear Reyna</button>
         <button class="mini mini-card" id="miniCard" aria-label="Pull out the gift card"><svg class="art" viewBox="0 0 460 290"><use href="#art"/></svg></button>
         <svg class="pocket" viewBox="0 0 460 304" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 8 236 168 0 298z" fill="#fb8fab"/><path d="M460 8 224 168 460 298z" fill="#fb8fab"/>
-          <path d="M4 300 214 142Q230 131 246 142L456 300Q453 304 448 304H12Q7 304 4 300z" fill="#ff9fb8" stroke="#f4839f" stroke-width="1.5"/>
+          <path d="M0 8 236 168 0 298z" style="fill:var(--pink-side)"/><path d="M460 8 224 168 460 298z" style="fill:var(--pink-side)"/>
+          <path d="M4 300 214 142Q230 131 246 142L456 300Q453 304 448 304H12Q7 304 4 300z" style="fill:var(--pink);stroke:var(--pink-side)" stroke-width="1.5"/>
         </svg>
         <button class="seal" id="seal" aria-label="Break the seal and open the envelope">
           <svg viewBox="0 0 100 100" aria-hidden="true">
             <defs>
               <clipPath id="cl"><path d="M-10-10H54L46 25 56 48 45 72 52 110H-10z"/></clipPath>
               <clipPath id="cr"><path d="M110-10H54L46 25 56 48 45 72 52 110H110z"/></clipPath>
-              <g id="wax"><path d="M50 3C66 1 74 10 84 17S99 38 96 52 90 76 80 85 60 98 47 96 22 92 14 80 1 58 4 44 12 20 23 13 38 4 50 3z" fill="#d9304c"/><circle cx="50" cy="50" r="34" fill="#c22541"/><use href="#crown" x="29" y="31" width="42" height="36" color="#ffd3dd"/></g>
+              <g id="wax"><path d="M50 3C66 1 74 10 84 17S99 38 96 52 90 76 80 85 60 98 47 96 22 92 14 80 1 58 4 44 12 20 23 13 38 4 50 3z" style="fill:var(--cherry)"/><circle cx="50" cy="50" r="34" style="fill:var(--wax-in)"/><use class="motif" href="#cherry" x="29" y="31" width="42" height="36" style="color:var(--wax-mark)"/></g>
             </defs>
             <g class="l"><use href="#wax" clip-path="url(#cl)"/></g><g class="r"><use href="#wax" clip-path="url(#cr)"/></g>
           </svg>
@@ -203,6 +273,7 @@
   </div>
   <p class="hint" id="hint" aria-live="polite">Tap the envelope to turn it over</p>
 </main>
+<div class="picker" id="picker" role="group" aria-label="Choose a style" hidden></div>
 <button class="again" id="again" hidden>Seal it back up</button>
 
 <!-- ============ THE LETTER: replace the lorem ipsum here ============ -->
@@ -237,7 +308,20 @@
 <script>
 const $ = id => document.getElementById(id);
 const app = $('app'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 let settle;
+
+/* styles: change DEFAULT_STYLE to pick one. Add ?style=ballet to a link to force one, or ?pick to show the picker */
+const DEFAULT_STYLE = 'cherry';
+const STYLES = { picnic: 'crown', ballet: 'bow', cherry: 'cherry', starry: 'star' };
+let motif = 'cherry';
+function setStyle(name) {
+  if (!Object.hasOwn(STYLES, name)) name = DEFAULT_STYLE;
+  document.documentElement.dataset.style = name;
+  motif = STYLES[name];
+  document.querySelectorAll('.motif').forEach(u => u.setAttribute('href', '#' + motif));
+  $('picker').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.name === name));
+}
 
 /* turn over, open, reset */
 $('front').onclick = () => {
@@ -335,12 +419,12 @@ function paintFoil() {
   const w = foil.offsetWidth, h = foil.offsetHeight, d = Math.min(devicePixelRatio || 1, 2);
   foil.width = w * d; foil.height = h * d;
   ctx.scale(d, d);
-  ctx.fillStyle = '#ff9fb8'; ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = '#ffb6c9';
+  ctx.fillStyle = css('--foil'); ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = css('--foil-dot');
   for (let y = 0, i = 0; y < h + 14; y += 14, i++)
     for (let x = i % 2 * 14; x < w + 14; x += 28) { ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); }
-  ctx.fillStyle = '#56202f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = `${h * .42}px "Cherry Bomb One", cursive`;
+  ctx.fillStyle = css('--ink'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `${h * .42}px ${css('--display')}`;
   ctx.fillText('Scratch me!', w / 2, h / 2);
   ctx.globalCompositeOperation = 'destination-out';
   ctx.lineCap = 'round'; ctx.lineWidth = h * .5;
@@ -376,15 +460,15 @@ function resetCard() {
   foil.tabIndex = 0; painted = false; strokes = 0;
 }
 
-/* hearts and crowns */
+/* hearts and little motifs */
 function confetti(x, y, parent) {
   if (calm.matches) return;
-  const colors = ['#d9304c', '#ff9fb8', '#ffd24d', '#5fa9da'];
+  const colors = [1, 2, 3, 4].map(n => css('--bit' + n));
   for (let i = 0; i < 30; i++) {
     const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     el.setAttribute('class', 'bit');
     el.style.color = colors[i % 4];
-    el.innerHTML = `<use href="#${i % 3 ? 'heart' : 'crown'}"/>`;
+    el.innerHTML = `<use href="#${i % 3 ? 'heart' : motif}"/>`;
     parent.append(el);
     const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 190, s = .5 + Math.random() * .8;
     const dx = Math.cos(a) * d, dy = Math.sin(a) * d - 70, t = Math.random() * 500 - 250;
@@ -396,6 +480,19 @@ function confetti(x, y, parent) {
     ], { duration: 1500 + Math.random() * 900, fill: 'both' }).finished.then(() => el.remove());
   }
 }
+
+const query = new URLSearchParams(location.search);
+if (query.has('pick')) {
+  for (const name in STYLES) {
+    const b = document.createElement('button');
+    b.dataset.name = name;
+    b.textContent = name[0].toUpperCase() + name.slice(1);
+    b.onclick = () => { setStyle(name); resetCard(); };
+    $('picker').append(b);
+  }
+  $('picker').hidden = false;
+}
+setStyle(query.get('style'));
 </script>
 </body>
 </html>
