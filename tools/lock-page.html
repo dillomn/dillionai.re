@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For you</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fffaf5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='20' fill='%23ffc4d1'/><g transform='translate(6 7) scale(.7)'><path d='M11 19Q13 8 25 3Q24 11 29 17' fill='none' stroke='%236fa860' stroke-width='2.2' stroke-linecap='round'/><path d='M25 3Q32-2 39 5Q31 10 25 3z' fill='%236fa860'/><path d='M11 18.5C15 15 20 19 19.5 25S15 33.5 11 33.5 3 31 2.5 25 7 15 11 18.5zM29 16.5C33 13 38 17 37.5 23S33 31.5 29 31.5 21 29 20.5 23 25 13 29 16.5z' fill='%23d83a56'/><path d='M6 25Q6 22 8.5 21.5M24 23Q24 20 26.5 19.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/></g></svg>">
+<style>
+  @font-face { font-family: "Sacramento"; src: url(fonts/sacramento.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Mali"; src: url(fonts/mali-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 1.25rem; color: #56202f; font: 500 1rem/1.5 "Mali", cursive; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cdefs%3E%3Cg id='b'%3E%3Cpath d='M11 19Q13 8 25 3Q24 11 29 17' fill='none' stroke='%23a9cf9a' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M25 3Q32-2 39 5Q31 10 25 3z' fill='%23a9cf9a'/%3E%3Cpath d='M11 18.5C15 15 20 19 19.5 25S15 33.5 11 33.5 3 31 2.5 25 7 15 11 18.5zM29 16.5C33 13 38 17 37.5 23S33 31.5 29 31.5 21 29 20.5 23 25 13 29 16.5z' fill='%23f58ba3'/%3E%3Cpath d='M6 25Q6 22 8.5 21.5M24 23Q24 20 26.5 19.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' transform='translate(8 10) rotate(-12 20 18)'/%3E%3Cuse href='%23b' transform='translate(68 70) rotate(14 20 18)'/%3E%3C/svg%3E"), #fffaf5; }
+  form { width: min(100%, 23rem); display: grid; gap: .9rem; text-align: center; background: #ffdbe3; border-radius: 18px; padding: 1.6rem 1.5rem 1.8rem; box-shadow: 0 14px 26px rgb(86 32 47 / .18); }
+  h1 { font: 400 3rem/1.1 "Sacramento", cursive; color: #c92c49; }
+  input, button { font: inherit; width: 100%; border: 0; border-radius: 99px; padding: .7rem 1.1rem; text-align: center; color: inherit; }
+  input { background: #fffdf8; }
+  button { background: #d83a56; color: #fff; cursor: pointer; box-shadow: 0 4px 0 #a62640; }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 #a62640; }
+  button:disabled { opacity: .7; cursor: wait; }
+  :focus-visible { outline: 3px solid #d83a56; outline-offset: 3px; }
+  #note { min-height: 1.5em; }
+</style>
+</head>
+<body>
+<form id="form">
+  <h1>Something for you</h1>
+  <label for="word">What's the secret password?</label>
+  <input id="word" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+  <button id="go">Unlock</button>
+  <p id="note" role="status"></p>
+</form>
+<noscript>Please turn on JavaScript to open this.</noscript>
+<script>
+(() => {
+  const box = "%BOX%";
+  const $ = id => document.getElementById(id), bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function open(key) {
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(box.iv) }, key, bytes(box.data));
+    const html = new TextDecoder().decode(plain);
+    document.open(); document.write(html); document.close();
+  }
+  $('form').onsubmit = async e => {
+    e.preventDefault();
+    const word = $('word').value.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+    $('go').disabled = true; $('note').textContent = 'Opening...';
+    try {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(box.salt), iterations: box.rounds }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      await open(key);
+    } catch {
+      $('go').disabled = false; $('note').textContent = "That's not it, try again";
+      $('word').select();
+    }
+  };
+})();
+</script>
+</body>
+</html>
