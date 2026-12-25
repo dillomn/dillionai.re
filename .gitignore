@@ -1,2 +1,22 @@
+# secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+
 # unencrypted letter and password, never commit
 private/
+
+# tooling
+node_modules/
+.wrangler/
+*.log
+
+# editors and system files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~

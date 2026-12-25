@@ -1,0 +1,10 @@
+# Search engines may visit so they can see the noindex tag and leave the site out of results.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+Allow: /
+
+# Everyone else, please stay out.
+User-agent: *
+Disallow: /
